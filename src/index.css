@@ -1,0 +1,125 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+@import url("https://fonts.cdnfonts.com/css/google-sans");
+@import "tailwindcss";
+
+@theme {
+  --color-eval-blue-50: #eff6ff;
+  --color-eval-blue-100: #dbeafe;
+  --color-eval-blue-200: #bfdbfe;
+  --color-eval-blue-300: #93c5fd;
+  --color-eval-blue-400: #60a5fa;
+  --color-eval-blue-500: #3b82f6;
+  --color-eval-blue-600: #2563eb;
+  --color-eval-blue-700: #1d4ed8;
+  --color-eval-blue-800: #1e40af;
+  --color-eval-blue-900: #1e3a8a;
+
+  --color-eval-red-50: #fef2f2;
+  --color-eval-red-100: #fee2e2;
+  --color-eval-red-200: #fecaca;
+  --color-eval-red-300: #fca5a5;
+  --color-eval-red-400: #f87171;
+  --color-eval-red-500: #ef4444;
+  --color-eval-red-600: #dc2626;
+  --color-eval-red-700: #b91c1c;
+  --color-eval-red-800: #991b1b;
+  --color-eval-red-900: #7f1d1d;
+
+  --font-sans: "Google Sans", "Inter", "ui-sans-serif", "system-ui";
+
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+  --animate-slide-up: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes shimmer {
+    100% { transform: translateX(100%); }
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #3b82f6;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+body {
+  @apply font-sans antialiased bg-gray-50 text-gray-900;
+}
+
+.btn-primary {
+  @apply bg-eval-blue-600 text-white px-4 py-2 rounded-lg hover:bg-eval-blue-700 transition duration-200 font-bold;
+}
+
+.btn-secondary {
+  @apply bg-eval-red-600 text-white px-4 py-2 rounded-lg hover:bg-eval-red-700 transition duration-200 font-bold;
+}
+
+.input-field {
+  @apply w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-eval-blue-500 outline-none;
+}
+
+.card {
+  @apply bg-white p-6 rounded-xl shadow-sm border border-gray-100;
+}
+
+.glass-card {
+  @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-2xl;
+}
+
+.bg-premium-gradient {
+  background:
+    radial-gradient(
+      circle at top left,
+      var(--color-eval-blue-900),
+      transparent
+    ),
+    radial-gradient(
+      circle at bottom right,
+      var(--color-eval-red-900),
+      transparent
+    ),
+    linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.input-premium {
+  @apply w-full px-4 py-3 bg-white/10 border border-white/10 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-eval-blue-500 focus:bg-white/20 transition-all duration-300;
+}
