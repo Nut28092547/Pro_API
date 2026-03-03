@@ -200,7 +200,7 @@ const AdminUsers = () => {
                     u.role === 'EVALUATOR' ? 'bg-gradient-to-br from-blue-100 to-indigo-200 text-blue-600' : 
                     'bg-gradient-to-br from-emerald-100 to-teal-200 text-emerald-600'
                   }`}>
-                    {u.name.charAt(0).toUpperCase()}
+                    {u.name?.charAt(0)?.toUpperCase() || '?'}
                   </div>
                   <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-sm border border-gray-100">
                      {u.role === 'ADMIN' ? <Shield className="w-4 h-4 text-red-500" /> : 

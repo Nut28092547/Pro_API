@@ -348,7 +348,7 @@ const TopicsTab = ({ evaluation, onUpdate }) => {
           </div>
         )}
       
-        {evaluation.topics?.map((topic, index) => (
+        {evaluation.topics?.filter(Boolean).map((topic, index) => (
           <div key={topic.id} className="bg-white border border-gray-100 rounded-[2rem] overflow-hidden shadow-[0_2px_20px_rgba(0,0,0,0.02)] transition-shadow hover:shadow-[0_10px_30px_rgba(0,0,0,0.05)]" style={{ animationDelay: `${index * 100}ms` }}>
             {/* Topic Header */}
             <div className="bg-gradient-to-r from-gray-50 to-white px-8 py-6 border-b border-gray-100 flex justify-between items-center group/header">
@@ -387,7 +387,7 @@ const TopicsTab = ({ evaluation, onUpdate }) => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-50">
-                  {topic.indicators?.map(indicator => (
+                  {topic.indicators?.filter(Boolean).map(indicator => (
                     <tr key={indicator.id} className="group/row hover:bg-blue-50/30 transition-colors">
                       <td className="py-4 px-4 font-bold text-gray-700">{indicator.name}</td>
                       <td className="py-4 px-4">
@@ -396,7 +396,7 @@ const TopicsTab = ({ evaluation, onUpdate }) => {
                             ? 'bg-blue-50 text-blue-700 border-blue-100/50' 
                             : 'bg-orange-50 text-orange-700 border-orange-100/50'
                         }`}>
-                          {indicator.type.replace('_',' ')}
+                           {indicator.type?.replace('_',' ') || 'N/A'}
                         </span>
                       </td>
                       <td className="py-4 px-4">
@@ -690,23 +690,22 @@ const AssignmentsTab = ({ evaluationId }) => {
                 {assignments.map(ass => (
                   <tr key={ass.id} className="group hover:bg-emerald-50/30 transition-colors">
                     <td className="px-8 py-5">
-                      <div className="flex items-center space-x-3">
                         <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-black shadow-sm">
-                           {ass.evaluator.name.charAt(0)}
+                           {ass.evaluator?.name?.charAt(0) || '?'}
                         </div>
                         <div>
-                          <p className="font-bold text-gray-800 leading-tight">{ass.evaluator.name}</p>
-                          <p className="text-xs text-gray-400 font-medium">{ass.evaluator.email}</p>
+                          <p className="font-bold text-gray-800 leading-tight">{ass.evaluator?.name || 'Unknown'}</p>
+                          <p className="text-xs text-gray-400 font-medium">{ass.evaluator?.email || 'No email'}</p>
                         </div>
                       </div>
                     </td>
                     <td className="px-8 py-5">
                       <div className="flex items-center justify-center space-x-3">
-                         <div className="w-8 h-8 rounded-full bg-blue-100 flexitems-center justify-center text-blue-600 font-black flex items-center shadow-sm">
-                           {ass.evaluatee.name.charAt(0)}
+                         <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-black shadow-sm">
+                           {ass.evaluatee?.name?.charAt(0) || '?'}
                          </div>
                          <div className="text-left">
-                           <p className="font-bold text-gray-800 leading-tight">{ass.evaluatee.name}</p>
+                           <p className="font-bold text-gray-800 leading-tight">{ass.evaluatee?.name || 'Unknown'}</p>
                            <p className="text-[10px] text-gray-400 font-medium uppercase tracking-widest">Evaluatee</p>
                          </div>
                       </div>
@@ -841,7 +840,7 @@ const ResultsTab = ({ evaluationId }) => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
-                {results.map((r, index) => {
+                {results?.filter(Boolean).map((r, index) => {
                   const isComplete = r.details.length > 0 && r.details.every(d => d.rawScore !== null && d.rawScore !== undefined);
                   const scoredCount = r.details.filter(d => d.rawScore !== null && d.rawScore !== undefined).length;
                   const totalIndicators = r.details.length;
@@ -851,11 +850,11 @@ const ResultsTab = ({ evaluationId }) => {
                       <td className="px-8 py-5">
                         <div className="flex items-center space-x-4">
                           <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-100 to-blue-100 text-indigo-600 flex items-center justify-center font-black shadow-inner border border-white">
-                             {r.evaluatee.name.charAt(0)}
+                             {r.evaluatee?.name?.charAt(0) || '?'}
                           </div>
                           <div>
-                            <p className="font-bold text-gray-800 text-base">{r.evaluatee.name}</p>
-                            <p className="text-sm text-gray-400 font-medium">{r.evaluatee.email}</p>
+                            <p className="font-bold text-gray-800 text-base">{r.evaluatee?.name || 'Unknown'}</p>
+                            <p className="text-sm text-gray-400 font-medium">{r.evaluatee?.email || 'No email'}</p>
                           </div>
                         </div>
                       </td>

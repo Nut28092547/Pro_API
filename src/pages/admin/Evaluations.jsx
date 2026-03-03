@@ -153,7 +153,7 @@ const Evaluations = () => {
 
       {/* Grid Iteration */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {evaluations.map((item, index) => (
+        {evaluations?.filter(Boolean).map((item, index) => (
           <div 
             key={item.id} 
             className="group block relative bg-white border border-gray-100/60 rounded-[2rem] p-6 shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] hover:border-eval-blue-200 transition-all duration-500 hover:-translate-y-2 flex flex-col justify-between"
