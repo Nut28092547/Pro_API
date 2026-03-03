@@ -199,7 +199,8 @@ const TopicsTab = ({ evaluation, onUpdate }) => {
         onUpdate();
         Swal.fire({ icon: 'success', title: 'ลบสำเร็จ', timer: 1500, showConfirmButton: false });
       } catch (error) {
-        Swal.fire('Error', 'ลบไม่สำเร็จ', 'error');
+        console.error('Delete indicator error:', error);
+        Swal.fire('Error', error.response?.data?.message || 'ลบไม่สำเร็จ', 'error');
       }
     }
   };
@@ -245,7 +246,8 @@ const TopicsTab = ({ evaluation, onUpdate }) => {
         onUpdate();
         Swal.fire({ icon: 'success', title: 'ลบสำเร็จ', timer: 1500, showConfirmButton: false });
       } catch (error) {
-        Swal.fire('Error', 'ไม่สามารถลบหมวดหมู่ได้', 'error');
+        console.error('Delete topic error:', error);
+        Swal.fire('Error', error.response?.data?.message || 'ไม่สามารถลบหมวดหมู่ได้', 'error');
       }
     }
   };
@@ -270,7 +272,8 @@ const TopicsTab = ({ evaluation, onUpdate }) => {
         onUpdate();
         Swal.fire({ icon: 'success', title: 'สำเร็จ', timer: 1500, showConfirmButton: false });
       } catch (error) {
-        Swal.fire('Error', 'ไม่สามารถแก้ไขหมวดหมู่ได้', 'error');
+        console.error('Update topic error:', error);
+        Swal.fire('Error', error.response?.data?.message || 'ไม่สามารถแก้ไขหมวดหมู่ได้', 'error');
       }
     }
   };

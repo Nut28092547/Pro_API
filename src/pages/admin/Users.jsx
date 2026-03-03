@@ -54,10 +54,16 @@ const AdminUsers = () => {
         await api.post('/admin/users', form);
         Swal.fire({ icon: 'success', title: 'สำเร็จ', text: 'เพิ่มบุคลากรเรียบร้อยแล้ว', showConfirmButton: false, timer: 1500 });
       }
+      setIsSaving(false);
       setShowModal(false);
       fetchUsers();
-    } catch (err) {
-      Swal.fire({ icon: 'error', title: 'ผิดพลาด', text: err.response?.data?.message || 'เกิดข้อผิดพลาดในการบันทึกข้อมูล' });
+    } catch (error) { // Changed 'err' to 'error' for consistency with instruction
+      console.error('Update/Create user error:', error); // Improved logging context
+      Swal.fire({
+        icon: 'error',
+        title: 'ผิดพลาด',
+        text: error.response?.data?.message || 'เกิดข้อผิดพลาดในการบันทึกข้อมูล' // Used 'error' object
+      });
     } finally {
       setIsSaving(false);
     }
@@ -81,7 +87,12 @@ const AdminUsers = () => {
         Swal.fire({ icon: 'success', title: 'ลบสำเร็จ', text: 'ลบข้อมูลบุคลากรเรียบร้อยแล้ว', showConfirmButton: false, timer: 1500 });
         fetchUsers();
       } catch (err) {
-        Swal.fire({ icon: 'error', title: 'ผิดพลาด', text: err.response?.data?.message || 'เกิดข้อผิดพลาดในการลบข้อมูล' });
+        console.error('Delete user error:', err);
+        Swal.fire({ 
+          icon: 'error', 
+          title: 'ผิดพลาด', 
+          text: err.response?.data?.message || 'เกิดข้อผิดพลาดในการลบข้อมูล' 
+        });
       }
     }
   };

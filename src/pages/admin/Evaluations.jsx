@@ -62,7 +62,8 @@ const Evaluations = () => {
       setEditingId(null);
       fetchEvaluations();
     } catch (error) {
-      Swal.fire('Error', 'Update failed', 'error');
+      console.error('Update evaluation error:', error);
+      Swal.fire('Error', error.response?.data?.message || 'Update failed', 'error');
     }
   };
 
@@ -93,7 +94,8 @@ const Evaluations = () => {
         });
         fetchEvaluations();
       } catch (error) {
-        Swal.fire('Error', 'Deletion failed', 'error');
+        console.error('Delete evaluation error:', error);
+        Swal.fire('Error', error.response?.data?.message || 'Deletion failed', 'error');
       }
     }
   };
